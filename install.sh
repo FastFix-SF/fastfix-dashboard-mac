@@ -1,12 +1,13 @@
 #!/bin/bash
-# Installs FastFix Dashboard on a Mac (Apple chip or Intel, macOS 13 or later) and opens it.
+# Installs FastFix Dashboard on a Mac (Apple chip or Intel, macOS 13.5 or later) and opens it.
 # Your boards are not in the app, so installing over an older copy keeps them.
 set -euo pipefail
 FROM="${FASTFIX_RELEASES:-https://github.com/FastFix-SF/fastfix-dashboard-mac/releases/latest/download}"
 APP="FastFix Dashboard.app"
 [ "$(uname -s)" = Darwin ] || { echo "FastFix Dashboard is a Mac app."; exit 1; }
-HAS="$(sw_vers -productVersion)"
-[ "${HAS%%.*}" -ge 13 ] || { echo "FastFix Dashboard needs macOS 13 or later. This Mac has macOS $HAS."; exit 1; }
+# 13.5 is the oldest macOS the engine inside the app (Node 23) is made for.
+HAS="$(sw_vers -productVersion)"; MAJOR="${HAS%%.*}"; REST="${HAS#*.}"; MINOR="${REST%%.*}"
+if [ "$MAJOR" -lt 13 ] || { [ "$MAJOR" -eq 13 ] && [ "${MINOR:-0}" -lt 5 ]; }; then echo "FastFix Dashboard needs macOS 13.5 or later. This Mac has macOS $HAS."; exit 1; fi
 T="$(mktemp -d)"; M="$T/m"; mkdir "$M"
 D="${FASTFIX_INSTALL_DIR:-/Applications}"; [ -w "$D" ] || { D="$HOME/Applications"; mkdir -p "$D"; }
 NEW="$D/.FastFix Dashboard.new"

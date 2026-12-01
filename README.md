@@ -4,7 +4,7 @@ Your business on boards, on your Mac. The bots that work for you put their resul
 
 ## Install
 
-For any Mac with macOS 13 or later, with an Apple chip or Intel.
+For any Mac with macOS 13.5 or later, with an Apple chip or Intel.
 
 Paste this in Terminal:
 
