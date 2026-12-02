@@ -49,8 +49,9 @@ Your boards are kept in your own folder on the computer, not in the app, so an u
 - **Search.** Find a person, an item or a board from anywhere.
 - **Boards.** One for each thing you track. Open any item, change it, drag it, delete it.
 - **Messages.** Every call, text, email and chat with a customer in one place, one conversation per person.
-- **Bots that report by themselves.** Connect a bot with one message. On a Mac, one click, "Connect the bots on this Mac", teaches Claude Code, Codex and OpenBot agents to put their work on your boards.
-- **A new board from one sentence.** Describe what you want to track and Builder makes the board. This is in the Mac app and needs Claude Code on the Mac. On Windows, and without Claude Code, you pick from the ready-made boards.
-- **A web address per board**, for a website form, an email forwarder or Zapier.
+- **Bots that report by themselves.** Connect a bot with one message. One click, "Connect the bots on this computer" ("on this Mac" on a Mac), teaches Claude Code, Codex and OpenBot agents to put their work on your boards.
+- **A new board from one sentence.** Describe what you want to track and Builder makes the board. It needs Claude Code installed and signed in on the same computer, Windows or Mac. Without it, you pick from the ready-made boards.
+- **A web address per board**, for a website form, an email forwarder or Zapier. You turn the public link on where the address is shown, and off again when you like.
+- **Feedback.** "Feedback", at the bottom left of every page, tells the FastFix team what is not working or what is missing.
 
-Everything stays on your computer.
+Everything stays on your computer. Feedback goes to the FastFix team only when you press Send.
