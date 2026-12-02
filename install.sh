@@ -15,9 +15,12 @@ cleanup() { hdiutil detach -quiet "$M" 2>/dev/null || true; rm -rf "$T" "$NEW"; 
 trap cleanup EXIT
 
 echo "Downloading FastFix Dashboard…"
-curl -fL --progress-bar -o "$T/FastFix-Dashboard.dmg" "$FROM/FastFix-Dashboard.dmg" || { echo "The download did not work. Check the internet connection and try again."; exit 1; }
-curl -fsSL -o "$T/VERSION.txt" "$FROM/VERSION.txt" || { echo "The download did not work. Check the internet connection and try again."; exit 1; }
+# Which version is the newest, then that very file. Each is asked for by an address of its own, because the public
+# place can keep answering a plain address with the version before for a few minutes after a new one comes out.
+curl -fsSL -o "$T/VERSION.txt" "$FROM/VERSION.txt?t=$(date +%s)" || { echo "The download did not work. Check the internet connection and try again."; exit 1; }
 read -r VERSION SHA < "$T/VERSION.txt" || true
+case "$VERSION" in ''|*[!0-9]*) echo "The download did not work. Check the internet connection and try again."; exit 1 ;; esac
+curl -fL --progress-bar -o "$T/FastFix-Dashboard.dmg" "$FROM/FastFix-Dashboard.dmg?v=$VERSION" || { echo "The download did not work. Check the internet connection and try again."; exit 1; }
 [ "$(shasum -a 256 "$T/FastFix-Dashboard.dmg" | cut -d' ' -f1)" = "$SHA" ] || { echo "The download is not the file that was announced. Nothing was changed. Try again."; exit 1; }
 hdiutil attach -quiet -nobrowse -readonly -mountpoint "$M" "$T/FastFix-Dashboard.dmg"
 [ -d "$M/$APP" ] || { echo "The download has no FastFix Dashboard in it. Nothing was changed."; exit 1; }
